@@ -222,7 +222,7 @@ dialog.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
 </header>
 <div class="hero">
   <h1>SpinGTP</h1>
-  <p class="lede q">A fast way to model molecules scores 0% at telling left-handed from right-handed. How high can a fix take it?</p>
+  <p class="lede q">A fast molecule model confuses mirror images. How much can a fix help?</p>
   <p class="caps full">Spin-Weighted Spherical Harmonics Enable Complete and Scalable E(3)-Equivariant Networks · NeurIPS 2026</p>
   <p class="caps when">Poster in Atlanta · Hall C1 · board A908</p>
   <div class="meta">
@@ -230,7 +230,7 @@ dialog.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
     <span class="links"><a href="https://arxiv.org/abs/2607.01408">Read the paper</a><a href="https://github.com/divelab/SpinGTP/">Code</a><a href="https://neurips.cc/virtual/2026/poster/156130">Poster</a></span>
   </div>
 </div>
-<section class="answer" aria-labelledby="ans"><h2 class="caps" id="ans">The short answer</h2><p class="say">94.1%, ahead of the slower standard model.</p></section>
+<section class="answer" aria-labelledby="ans"><h2 class="caps" id="ans">The short answer</h2><p class="say">From 0% to 94.1%, ahead of the slower standard model.</p></section>
 <section class="finds" aria-labelledby="finds"><h2 class="caps" id="finds">Key findings</h2><div class="nums"><div><b>94.1%</b><span>correct on unseen mirror-image structures</span></div><div><b>0%</b><span>the fast method it builds on</span></div><div><b>90.8%</b><span>a slower standard model</span></div></div><p class="catch"><span class="caps">The catch</span>A speed gain for a full model has not been shown yet.</p></section>
 <section class="compute" aria-labelledby="compute"><div class="compute-top"><div class="compute-say"><span class="caps">Compute</span><h2 id="compute">Why the cost curve matters</h2><p>The standard method&#x27;s cost grows with the sixth power of detail. The fast family&#x27;s grows with the third.</p></div><a class="grant" href="https://lambda.com/research"><img src="../img/grant-qr.png" width="132" height="132" alt="QR code for the Lambda Research Grant application"><span class="caps">Research Grant</span></a></div><div class="compute-nums"><div><b>L⁶ → L³</b><span>how cost grows with detail</span></div><div><b>63 GPU-hours</b><span>per training run on one RTX A6000</span></div></div></section>
 <dl class="wwh"><div><dt class="caps">What</dt><dd>A new building block for AI models of molecules and materials.</dd></div><div><dt class="caps">Why</dt><dd>The accurate method is slow. The fast one is blind to mirror images.</dd></div><div><dt class="caps">How</dt><dd>Add the missing left-right information back into the fast method.</dd></div></dl>

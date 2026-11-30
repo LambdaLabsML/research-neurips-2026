@@ -222,7 +222,7 @@ dialog.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
 </header>
 <div class="hero">
   <h1>CausalSpatial</h1>
-  <p class="lede q">Show a model a scene and ask what happens if one object moves. How does it do against a person?</p>
+  <p class="lede q">What happens if this object moves? Can AI answer as well as people?</p>
   <p class="caps full">CausalSpatial: A Benchmark for Object-Centric Causal Spatial Reasoning · NeurIPS 2026, Evaluations &amp; Datasets</p>
   <p class="caps when">Poster · Tue 8 Dec · 5:00–8:00 PM · Hall 1-4 · board S4013</p>
   <div class="meta">
@@ -230,7 +230,7 @@ dialog.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
     <span class="links"><a href="https://arxiv.org/abs/2601.13304">Read the paper</a><a href="https://causalspatial.github.io/">Project</a><a href="https://neurips.cc/virtual/2026/poster/138913">Poster</a></span>
   </div>
 </div>
-<section class="answer" aria-labelledby="ans"><h2 class="caps" id="ans">The short answer</h2><p class="say">Badly. 54% against 84%.</p></section>
+<section class="answer" aria-labelledby="ans"><h2 class="caps" id="ans">The short answer</h2><p class="say">No. 54% against 84%.</p></section>
 <section class="finds" aria-labelledby="finds"><h2 class="caps" id="finds">Key findings</h2><div class="nums"><div><b>54.17%</b><span>best model, GPT-5</span></div><div><b>84.49%</b><span>people</span></div><div><b>4</b><span>kinds of what-if: collision, compatibility, occlusion, trajectory</span></div></div><p class="catch"><span class="caps">The catch</span>The video helps on collisions. It does not close the gap.</p></section>
 <section class="compute" aria-labelledby="compute"><div class="compute-top"><div class="compute-say"><span class="caps">Compute</span><h2 id="compute">Imagining the answer costs a video</h2><p>The fix generates a video before answering, so every question becomes a rendering job too.</p></div><a class="grant" href="https://lambda.com/research"><img src="../img/grant-qr.png" width="132" height="132" alt="QR code for the Lambda Research Grant application"><span class="caps">Research Grant</span></a></div><div class="compute-nums"><div><b>2× A100</b><span>ran every experiment</span></div><div><b>5×</b><span>each question asked five times</span></div></div></section>
 <dl class="wwh"><div><dt class="caps">What</dt><dd>What-if questions about objects: if this moves, what happens next?</dd></div><div><dt class="caps">Why</dt><dd>Describing a scene is not enough to act in it. You have to predict consequences.</dd></div><div><dt class="caps">How</dt><dd>Test models on simulated outcomes. Then let them watch a generated video of the motion first.</dd></div></dl>
