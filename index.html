@@ -38,6 +38,10 @@ body { background: var(--terminal); color: var(--shell); font-family: var(--mono
   gap: 2px;
   min-height: 100%;
   background: var(--hairline);
+  /* A turning card swells past its own box in perspective. Clip that at the board's edge: otherwise a card in the
+     last row or last column makes the page scrollable while it turns, a scrollbar appears, and every tile resizes. */
+  overflow: hidden;
+  overflow: clip;
 }
 
 /* tile */
