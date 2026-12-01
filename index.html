@@ -81,7 +81,6 @@ body { background: var(--terminal); color: var(--shell); font-family: var(--mono
 .main .grant { position: absolute; right: max(16px, 5.4cqw, env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-end; gap: max(3px, 1.6cqh); color: var(--terminal); text-decoration: none; }
 .main .grant img { display: block; width: min(40cqw, 74cqh); height: auto; }
 .main .grant .caps { font-size: clamp(9px, min(2.9cqw, 6.2cqh), 16px); }
-.main .grant:hover .caps { text-decoration: underline; text-underline-offset: 3px; }
 
 /* area tiles */
 .area { background: var(--ultraviolet); color: var(--shell); }
@@ -109,7 +108,6 @@ body { background: var(--terminal); color: var(--shell); font-family: var(--mono
 }
 .paper:focus-visible { outline: none; }
 .paper:focus-visible .back { box-shadow: inset 0 0 0 3px var(--ultraviolet); }
-.main .grant:focus-visible { outline: 2px solid var(--ultraviolet); outline-offset: 3px; }
 
 /* pointing at an area tile quiets the papers outside that area */
 .board:has(.area[data-area="agents"]:hover) .paper:not([data-area="agents"]),
@@ -206,7 +204,7 @@ dialog.panel::backdrop { background: rgba(11, 11, 11, 0.86); }
 </head>
 <body>
 <main class="board">
-<h1 class="t main" style="--i:0"><span class="face"><span class="big">12</span><span class="what">papers at<br>NeurIPS 2026</span></span><a class="grant" href="#grant" aria-label="Research Grant: enlarge the QR code"><img src="img/grant-qr.png" alt="QR code for the Lambda Research Grant application"><span class="caps">Research Grant</span></a></h1>
+<h1 class="t main" style="--i:0"><span class="face"><span class="big">12</span><span class="what">papers at<br>NeurIPS 2026</span></span><span class="grant"><img src="img/grant-qr.png" alt="QR code for the Lambda Research Grant application"><span class="caps">Research Grant</span></span></h1>
 <h2 class="t area" data-area="agents" style="--i:1"><span class="face"><span class="an">Agents</span></span></h2>
 <a class="t paper" data-area="agents" data-slug="agentodyssey" style="--i:2" href="#agentodyssey"><span class="flip">
   <span class="face front"><img class="art" src="img/odyssey.webp" alt=""><span class="name">AgentOdyssey</span></span>
@@ -366,7 +364,6 @@ dialog.panel::backdrop { background: rgba(11, 11, 11, 0.86); }
       open(c.getAttribute('data-slug'));
     });
   });
-  document.querySelector('.main .grant').addEventListener('click', function (e) { e.preventDefault(); open('grant'); });
   $('p-close').addEventListener('click', function () { dlg.close(); });
   $('p-prev').addEventListener('click', function () { step(-1); });
   $('p-next').addEventListener('click', function () { step(1); });
