@@ -231,17 +231,17 @@ dialog.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
   </div>
 </div>
 <section class="answer" aria-labelledby="ans"><h2 class="caps" id="ans">The short answer</h2><p class="say">More, for less money.</p></section>
-<section class="finds" aria-labelledby="finds"><h2 class="caps" id="finds">Key findings</h2><div class="nums"><div><b>69.0% → 80.0%</b><span>accuracy, same model</span></div><div><b>−29.4%</b><span>cost of the full test</span></div><div><b>$93</b><span>full test on a small model, at 62.9% accuracy</span></div></div><p class="catch"><span class="caps">The catch</span>Double the corpus and the tool calls more than double.</p></section>
-<section class="compute" aria-labelledby="compute"><div class="compute-top"><div class="compute-say"><span class="caps">Compute</span><h2 id="compute">No index to build. Search is paid for per question.</h2><p>Nothing to embed or index in advance, but every question takes dozens of tool calls.</p></div><a class="grant" href="https://lambda.com/research"><img src="../img/grant-qr.png" width="132" height="132" alt="QR code for the Lambda Research Grant application"><span class="caps">Research Grant</span></a></div><div class="compute-nums"><div><b>0</b><span>indexes to build</span></div><div><b>38.5 → 86.9</b><span>tool calls per question when the corpus doubles</span></div></div></section>
+<section class="finds" aria-labelledby="finds"><h2 class="caps" id="finds">Key findings</h2><div class="nums"><div><b>69.0% → 80.0%</b><span>accuracy, same model</span></div><div><b>−29.4%</b><span>cost of the full test</span></div><div><b>$93</b><span>830 research questions, 62.9% correct; ~35 tool calls per sampled question</span></div></div><p class="catch"><span class="caps">The catch</span>Double the corpus and the tool calls more than double.</p></section>
+<section class="compute" aria-labelledby="compute"><div class="compute-top"><div class="compute-say"><span class="caps">Compute</span><h2 id="compute">No index to build. Search is paid for per question.</h2><p>No embeddings or index to build up front. Instead, the agent searches and reads files as it answers each question.</p></div><a class="grant" href="https://lambda.com/research"><img src="../img/grant-qr.png" width="132" height="132" alt="QR code for the Lambda Research Grant application"><span class="caps">Research Grant</span></a></div><div class="compute-nums"><div><b>0</b><span>indexes to build</span></div><div><b>38.5 → 86.9</b><span>tool calls per question when the corpus doubles</span></div></div></section>
 <dl class="wwh"><div><dt class="caps">What</dt><dd>Agents that search raw files from a terminal, with no search engine in between.</dd></div><div><dt class="caps">Why</dt><dd>A search engine picks a few passages, once. What it misses is gone.</dd></div><div><dt class="caps">How</dt><dd>Give the agent grep and the files. Compare it with the same agent using a retriever.</dd></div></dl>
 <section class="stage see" aria-labelledby="see"><div class="stage-head"><h2 id="see">Three moves a search box cannot make</h2><span class="caps">Command patterns the paper gives</span></div>
 <div class="pair">
   <div class="pad wide">
-    <h3>Match an exact phrase, twice over</h3>
+    <h3>Find lines with both terms</h3>
     <code>grep 'foo' file | grep 'bar'</code>
-    <h3>Combine weak clues</h3>
+    <h3>Find paths with both terms</h3>
     <code>find . | grep 'report' | grep '2024'</code>
-    <h3>Check a hunch against the surrounding text</h3>
+    <h3>Preview the first matches</h3>
     <code>grep -n 'keyword' file | head</code>
   </div>
   <div class="pad">
