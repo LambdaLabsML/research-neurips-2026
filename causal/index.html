@@ -177,9 +177,9 @@ dialog.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
 .nums span, .compute-nums span { font-size: 14px; color: var(--fg-2); text-wrap: pretty; }
 .finds { display: flex; flex-direction: column; gap: 20px; padding-block: 0 56px; }
 .finds h2, .compute h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.2; letter-spacing: -0.01em; }
-.finds ol { margin: 0; padding: 0; list-style: none; counter-reset: f; display: flex; flex-direction: column; }
-.finds li { counter-increment: f; display: grid; grid-template-columns: 3em minmax(0, 1fr); padding-block: 14px; border-top: 1px solid var(--rule); max-width: 80ch; text-wrap: pretty; }
-.finds li::before { content: "0" counter(f); font-size: 12px; letter-spacing: 0.05em; color: var(--meta); padding-top: 4px; }
+.finds > ol { margin: 0; padding: 0; list-style: none; counter-reset: f; display: flex; flex-direction: column; }
+.finds > ol > li { counter-increment: f; display: grid; grid-template-columns: 3em minmax(0, 1fr); padding-block: 14px; border-top: 1px solid var(--rule); max-width: 80ch; text-wrap: pretty; }
+.finds > ol > li::before { content: "0" counter(f); font-size: 12px; letter-spacing: 0.05em; color: var(--meta); padding-top: 4px; }
 .compute { display: flex; flex-direction: column; gap: 24px; padding: 24px; margin-bottom: 56px; background: var(--panel); border: 1px solid var(--fg); box-shadow: var(--shift); }
 .compute-say { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .compute-say p { margin: 0; max-width: 72ch; color: var(--fg-2); text-wrap: pretty; }
@@ -209,7 +209,14 @@ dialog.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
 .pager a:nth-child(2) { color: var(--meta); }
 .poster { margin-left: 28px; }
 .when { margin: 0; color: var(--fg); }
-
+.finds .context { margin: 0; max-width: 72ch; color: var(--fg-2); text-wrap: pretty; }
+.examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.examples figure { display: flex; flex-direction: column; min-width: 0; margin: 0; border: 1px solid var(--rule); background: var(--panel); }
+.examples img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+.examples figcaption { display: grid; gap: 6px; padding: 14px 16px; border-top: 1px solid var(--rule); }
+.examples figcaption b { font-family: var(--display); font-size: 20px; font-weight: 600; }
+.examples figcaption p { margin: 0; font-size: 14px; color: var(--fg-2); text-wrap: pretty; }
+@media (max-width: 560px) { .examples { grid-template-columns: minmax(0, 1fr); } }
 
 </style>
 </head>
@@ -230,10 +237,50 @@ dialog.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
     <span class="links"><a href="https://arxiv.org/abs/2601.13304">Read the paper</a><a href="https://causalspatial.github.io/">Project</a><a href="https://neurips.cc/virtual/2026/poster/138913">Poster</a></span>
   </div>
 </div>
-<section class="answer" aria-labelledby="ans"><h2 class="caps" id="ans">The short answer</h2><p class="say">No. 54% against 84%.</p></section>
-<section class="finds" aria-labelledby="finds"><h2 class="caps" id="finds">Key findings</h2><div class="nums"><div><b>54.17%</b><span>best model, GPT-5</span></div><div><b>84.49%</b><span>people</span></div><div><b>4</b><span>kinds of what-if: collision, compatibility, occlusion, trajectory</span></div></div><p class="catch"><span class="caps">The catch</span>The video helps on collisions. It does not close the gap.</p></section>
-<section class="compute" aria-labelledby="compute"><div class="compute-top"><div class="compute-say"><span class="caps">Compute</span><h2 id="compute">Imagining the answer costs a video</h2><p>The fix generates a video before answering, so every question becomes a rendering job too.</p></div><a class="grant" href="https://lambda.com/research"><img src="../img/grant-qr.png" width="132" height="132" alt="QR code for the Lambda Research Grant application"><span class="caps">Research Grant</span></a></div><div class="compute-nums"><div><b>2× A100</b><span>ran every experiment</span></div><div><b>5×</b><span>each question asked five times</span></div></div></section>
-<dl class="wwh"><div><dt class="caps">What</dt><dd>What-if questions about objects: if this moves, what happens next?</dd></div><div><dt class="caps">Why</dt><dd>Describing a scene is not enough to act in it. You have to predict consequences.</dd></div><div><dt class="caps">How</dt><dd>Test models on simulated outcomes. Then let them watch a generated video of the motion first.</dd></div></dl>
+<section class="answer" aria-labelledby="ans"><h2 class="caps" id="ans">The short answer</h2><p class="say">No. People led by about 30 percentage points.</p></section>
+<section class="finds" aria-labelledby="finds"><h2 class="caps" id="finds">Key findings</h2><div class="nums"><div><b>54.17%</b><span>best model, GPT-5</span></div><div><b>84.49%</b><span>people</span></div><div><b>4</b><span>kinds of what-if: collision, compatibility, occlusion, trajectory</span></div></div><p class="catch"><span class="caps">The catch</span>Generated video frames raised Qwen’s collision accuracy by 2.4 percentage points. The human gap remains.</p></section>
+<section class="compute" aria-labelledby="compute"><div class="compute-top"><div class="compute-say"><span class="caps">Compute</span><h2 id="compute">One generated clip per question</h2><p>The video-assisted test generates a clip, then gives the answering model two extra frames.</p></div><a class="grant" href="https://lambda.com/research"><img src="../img/grant-qr.png" width="132" height="132" alt="QR code for the Lambda Research Grant application"><span class="caps">Research Grant</span></a></div><div class="compute-nums"><div><b>2× A100</b><span>benchmark evaluation</span></div><div><b>5×</b><span>model attempts per question in the main test</span></div></div></section>
+<dl class="wwh">
+  <div><dt class="caps">What</dt><dd>A test of whether AI can predict what happens when an object moves.</dd></div>
+  <div><dt class="caps">Why</dt><dd>Recognizing the objects is easier than predicting how they’ll interact.</dd></div>
+  <div><dt class="caps">How</dt><dd>Show a still image, describe a move, and ask what happens next.</dd></div>
+</dl>
+<section class="finds" aria-labelledby="study-design">
+  <h2 id="study-design">How the study worked</h2>
+  <ol>
+    <li><span><strong>Build the scenes.</strong> The team assembled realistic 3D scenes using 50+ kinds of objects. Easy questions involve one pair of objects; harder ones ask how a moving object interacts with several others.</span></li>
+    <li><span><strong>Check what happens.</strong> Blender’s physics engine simulated the proposed moves, and three annotators checked the answers. A separate set used real photos and manually labeled questions.</span></li>
+    <li><span><strong>Test people and models.</strong> Three people and 15 models got the same multiple-choice questions: one starting image and a written description of the move, with no future frames. “Not sure” counted as incorrect.</span></li>
+  </ol>
+</section>
+<section class="finds" aria-labelledby="video-test">
+  <h2 id="video-test">Does seeing the motion help?</h2>
+  <p class="context"><strong>Causal Object World (COW)</strong> uses Qwen to locate the moving object and estimate its direction. It then uses the estimated path to guide a separate video generator called ATI.</p>
+  <p class="context">With two generated frames added, <strong>Qwen3-VL-30B-A3B-Instruct</strong> gained <strong>2.4 percentage points on collision</strong> and <strong>2.2 points on trajectory</strong>, but slipped slightly on occlusion. On harder collision questions, a separate check with verified future frames took accuracy from 30.2% (still image only) to 52.1%.</p>
+</section>
+<section class="finds" aria-labelledby="qualitative-examples">
+  <h2 id="qualitative-examples">Qualitative examples</h2>
+  <p class="context"><strong>How to read the clips:</strong> In these <a href="https://causalspatial.github.io/">project examples</a>, the first frame shows the starting image, and the caption gives the what-if question. ATI generates the rest of the clip to show how the move might play out.</p>
+  <p class="context">In the video-assisted test, Qwen answered using the question, the starting image, and <strong>two generated frames</strong>, not the whole clip. The main benchmark used only the starting image and question.</p>
+  <div class="examples">
+    <figure>
+      <img src="https://causalspatial.github.io/static/images/cow_examples/cow_collision.gif" width="480" height="362" loading="lazy" decoding="async" alt="Generated animation of a car moving forward.">
+      <figcaption><b>Collision</b><p>Will the car hit anything if it moves forward?</p><p><strong>Answer:</strong> No.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="https://causalspatial.github.io/static/images/cow_examples/cow_compatibility.gif" width="480" height="267" loading="lazy" decoding="async" alt="Generated animation of a banana falling toward a wooden bowl.">
+      <figcaption><b>Compatibility</b><p>Will the banana fit in the bowl if dropped?</p><p><strong>Answer:</strong> No.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="https://causalspatial.github.io/static/images/cow_examples/cow_occlusion.gif" width="480" height="267" loading="lazy" decoding="async" alt="Generated animation of a chair moving away from a table with a plant.">
+      <figcaption><b>Occlusion</b><p>Will moving the chair back reveal or hide the plant?</p><p><strong>Answer:</strong> Reveal it.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="https://causalspatial.github.io/static/images/cow_examples/cow_trajectory.gif" width="480" height="270" loading="lazy" decoding="async" alt="Generated animation of billiard balls moving on a pool table.">
+      <figcaption><b>Trajectory</b><p>If the ball follows the red arrow, will any ball go in a pocket?</p><p><strong>Answer:</strong> No.</p></figcaption>
+    </figure>
+  </div>
+</section>
 
 <nav class="pager" aria-label="More papers"><a href="../campus/">Previous: Lost on Campus</a><a href="../">Back to the board</a><a href="../overlay/">Next: OverLay++</a></nav>
 </div>
