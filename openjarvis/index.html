@@ -210,6 +210,15 @@ dialog.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
 .poster { margin-left: 28px; }
 .when { margin: 0; color: var(--fg); }
 
+.spec-parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px; margin: 0; }
+.spec-parts div { padding: 12px; border: 1px solid var(--rule); }
+.spec-parts dt { font-weight: 600; }
+.spec-parts dd { margin: 4px 0 0; font-size: 14px; color: var(--fg-2); }
+.search-steps { display: grid; gap: 12px; margin: 0; padding-inline-start: 1.5em; }
+.search-steps li { padding-inline-start: 4px; }
+.search-example { margin: 0; }
+.search-notes { border-top: 1px solid var(--rule); }
+@media (max-width: 780px) { .search-pair > .pad { flex-basis: 100%; } }
 
 </style>
 </head>
@@ -230,10 +239,96 @@ dialog.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
     <span class="links"><a href="https://arxiv.org/abs/2605.17172">Read the paper</a><a href="https://open-jarvis.github.io/OpenJarvis/">Project</a><a href="https://github.com/openjarvis/openjarvis">Code</a><a href="https://neurips.cc/virtual/2026/loc/sydney/workshop/137496">Workshop</a></span>
   </div>
 </div>
-<section class="answer" aria-labelledby="ans"><h2 class="caps" id="ans">The short answer</h2><p class="say">Almost. Within 3.2 points, at about 800× lower API cost.</p></section>
-<section class="finds" aria-labelledby="finds"><h2 class="caps" id="finds">Key findings</h2><div class="nums"><div><b>3.2 pp</b><span>average gap to the best cloud model</span></div><div><b>4 of 8</b><span>benchmarks where the device matches or wins</span></div><div><b>4×</b><span>lower end-to-end latency</span></div></div><p class="catch"><span class="caps">The catch</span>It still trails the cloud on the other 4 of 8 benchmarks.</p></section>
-<section class="compute" aria-labelledby="compute"><div class="compute-top"><div class="compute-say"><span class="caps">Compute</span><h2 id="compute">Cloud to tune, local to run</h2><p>Cloud models are used once, for tuning. After that every query runs on the device.</p></div><a class="grant" href="https://lambda.com/research"><img src="../img/grant-qr.png" width="132" height="132" alt="QR code for the Lambda Research Grant application"><span class="caps">Research Grant</span></a></div><div class="compute-nums"><div><b>$0</b><span>API cost per query after tuning</span></div><div><b>1 H100</b><span>runs the largest example spec, a 122B model</span></div></div></section>
-<dl class="wwh"><div><dt class="caps">What</dt><dd>A personal AI described as one editable spec, tuned to run on your own hardware.</dd></div><div><dt class="caps">Why</dt><dd>Today nearly every query goes to the cloud: paid per token, and useless offline.</dd></div><div><dt class="caps">How</dt><dd>A cloud model proposes changes to the spec. Only the ones that test better are kept.</dd></div></dl>
+<section class="answer" aria-labelledby="ans"><h2 class="caps" id="ans">The short answer</h2><p class="say">Close, if you tune the whole agent for the device.</p></section>
+<section class="finds" aria-labelledby="finds">
+  <h2 class="caps" id="finds">Key findings</h2>
+  <div class="nums">
+    <div><b>3.2%</b><span>absolute accuracy gap across 8 benchmarks: 80.3% local vs. 83.5% cloud</span></div>
+    <div><b>~10×</b><span>lower API cost per query vs. Opus 4.6, spreading tuning over six months at 100 queries/day</span></div>
+    <div><b>4×</b><span>lower end-to-end latency on the agent tasks tested</span></div>
+  </div>
+  <p class="catch"><span class="caps">The catch</span>Swapping in a local model isn’t enough. The tools and prompts need to fit it, too.</p>
+  <p class="catch">The study tested 11 local models and 3 cloud baselines across 8 benchmarks and 7 hardware platforms. Picking the best local setup separately for each benchmark matched or beat the cloud on 4 of 8.</p>
+</section>
+<section class="compute" aria-labelledby="compute">
+  <div class="compute-top">
+    <div class="compute-say"><span class="caps">Compute</span><h2 id="compute">Cloud to tune, local to run</h2><p>A cloud model helps tune the setup up front. After tuning, the model runs locally with no model API fee.</p></div>
+    <a class="grant" href="https://lambda.com/research"><img src="../img/grant-qr.png" width="132" height="132" alt="QR code for the Lambda Research Grant application"><span class="caps">Research Grant</span></a>
+  </div>
+  <div class="compute-nums">
+    <div><b>$15.60</b><span>median teacher API cost to tune for one benchmark</span></div>
+    <div><b>$0.0009 vs. $0.009</b><span>per query after spreading the tuning fee over 18,000 queries, vs. calling Opus 4.6 directly</span></div>
+  </div>
+  <p>API fees only, not hardware or electricity. External tools like web search can still go online and may charge fees.</p>
+</section>
+<dl class="wwh"><div><dt class="caps">What</dt><dd>A personal AI whose model, tools, and runtime are described in one editable configuration, called a spec.</dd></div><div><dt class="caps">Why</dt><dd>Prompts, tools, and runtime settings built for a cloud model may not work well with a local one.</dd></div><div><dt class="caps">How</dt><dd>Tune the setup around the local model instead of just swapping it in.</dd></div></dl>
+
+<section class="stage see" aria-labelledby="swap">
+  <div class="stage-head"><h2 id="swap">Same local model, better setup</h2><span class="caps">PinchBench accuracy</span></div>
+  <div class="pad">
+    <div class="nums">
+      <div><b>96.0%</b><span>Claude Opus 4.6 in OpenClaw</span></div>
+      <div><b>62.3%</b><span>Qwen3.5-9B swapped into OpenClaw</span></div>
+      <div><b>88.4%</b><span>The same Qwen3.5-9B with an OpenJarvis setup built for it</span></div>
+    </div>
+    <p>Changing the setup recovered 26.1 percentage points without changing the local model. In the paper’s tests, tuning prompts alone closed only about 5 points of the cloud–local gap.</p>
+  </div>
+</section>
+
+<section class="stage see" aria-labelledby="spec">
+  <div class="stage-head"><h2 id="spec">Five parts, one editable setup</h2></div>
+  <div class="pad">
+    <dl class="spec-parts">
+      <div><dt>Intelligence</dt><dd>Which model to use and at what precision.</dd></div>
+      <div><dt>Engine</dt><dd>What runs the model, such as Ollama or vLLM.</dd></div>
+      <div><dt>Agents</dt><dd>The prompts and loop that guide each task.</dd></div>
+      <div><dt>Tools &amp; Memory</dt><dd>Available tools, their instructions, and what the agent remembers.</dd></div>
+      <div><dt>Learning</dt><dd>How the other four parts are tuned using past runs.</dd></div>
+    </dl>
+    <p><strong>Mac mini M4 (24 GB):</strong> Gemma 4 4B on Ollama, with a 10-turn limit and basic tools.</p>
+    <p><strong>NVIDIA H100 (80 GB):</strong> An example spec pairs Qwen3.5-122B with vLLM, a 50-turn limit, and more tools, including a code interpreter.</p>
+  </div>
+</section>
+
+<section class="stage see" aria-labelledby="search">
+  <div class="stage-head"><h2 id="search">How the teacher tunes the spec</h2><span class="caps">LLM-guided spec search</span></div>
+  <div class="pair search-pair">
+    <div class="pad">
+      <h3>A cloud teacher proposes edits. Tests decide what stays.</h3>
+      <ol class="search-steps">
+        <li>Run the spec and collect failures.</li>
+        <li>The teacher groups similar failures and diagnoses them.</li>
+        <li>The teacher proposes edits across four parts of the spec.</li>
+        <li>Test on a separate set of tasks. Keep improvements that don’t make other results worse.</li>
+        <li>Repeat until gains stall.</li>
+      </ol>
+      <p>Teachers: Claude Opus 4.6, GPT 5.4, and Gemini 3.1 Pro.</p>
+    </div>
+    <div class="pad">
+      <h3>Example spec edits</h3>
+      <pre class="search-example"><code>[agent]
+-type = "simple"
++type = "react"
++verification = true
+
+[tools]
+-calendar = "Calendar tool"
++calendar = "Use for date lookup and scheduling"
+
+[engine]
+-backend = "ollama"
++backend = "vllm"
+
+[intelligence]
+-quant = "q4"
++quant = "q8"</code></pre>
+    </div>
+  </div>
+  <div class="pad search-notes">
+    <p>In a separate experiment, this search raised Qwen3.5-9B’s average accuracy from <strong>67.4% to 82.3%</strong> across eight benchmarks.</p>
+    <p>The cloud teacher is used during tuning, not at inference time. For a local-only setup, a larger local model can act as the teacher.</p>
+  </div>
+</section>
 
 <nav class="pager" aria-label="More papers"><a href="../tts/">Previous: Test-time scaling</a><a href="../">Back to the board</a><a href="../anyhand/">Next: AnyHand</a></nav>
 </div>
