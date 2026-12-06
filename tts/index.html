@@ -210,6 +210,12 @@ dialog.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
 .poster { margin-left: 28px; }
 .when { margin: 0; color: var(--fg); }
 
+.strategy-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.strategy-table th, .strategy-table td { padding: 10px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.strategy-table th[scope="row"] { font-weight: 600; }
+.strategy-table td { color: var(--fg-2); }
+.strategy-table tr > :first-child { padding-left: 0; }
+.strategy-table tr > :last-child { padding-right: 0; }
 
 </style>
 </head>
@@ -222,7 +228,7 @@ dialog.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
 </header>
 <div class="hero">
   <h1>Test-time scaling</h1>
-  <p class="lede q">With extra compute, should you make many images or keep fixing one?</p>
+  <p class="lede q">To get a better image, should AI generate more options or edit what it has?</p>
   <p class="caps full">How Should We Scale Visual Generation at Test Time? Evaluating Depth, Breadth, and Hybrid Strategies · NeurIPS 2026, Evaluations &amp; Datasets</p>
   <p class="caps when">Poster in Atlanta · Hall C1 · board A821</p>
   <div class="meta">
@@ -230,16 +236,53 @@ dialog.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
     <span class="links"><a href="https://openreview.net/pdf?id=ZA59XMPrcN">Read the paper</a><a href="https://neurips.cc/virtual/2026/poster/139290">Poster</a></span>
   </div>
 </div>
-<section class="answer" aria-labelledby="ans"><h2 class="caps" id="ans">The short answer</h2><p class="say">It depends on the prompt. So decide per prompt.</p></section>
-<section class="finds" aria-labelledby="finds"><h2 class="caps" id="finds">Key findings</h2><div class="nums"><div><b>5</b><span>strategies compared at equal compute</span></div><div><b>72.0% vs 72.4%</b><span>prompts solved, per-prompt router against the best fixed policy</span></div><div><b>30%</b><span>less compute for the router</span></div></div><p class="catch"><span class="caps">The catch</span>Fixing is only as good as the checker that spots the errors and the editor that repairs them.</p></section>
-<section class="compute" aria-labelledby="compute"><div class="compute-top"><div class="compute-say"><span class="caps">Compute</span><h2 id="compute">Breadth needs parallel GPUs. Depth needs time.</h2><p>Parallel attempts finish fast if you have the GPUs. Fixes run one after another.</p></div><a class="grant" href="https://lambda.com/research"><img src="../img/grant-qr.png" width="132" height="132" alt="QR code for the Lambda Research Grant application"><span class="caps">Research Grant</span></a></div><div class="compute-nums"><div><b>5.8 vs 0.07</b><span>prompts per second, parallel attempts against the hybrid</span></div><div><b>1.40×</b><span>compute for one fix, against one new image</span></div></div></section>
-<dl class="wwh"><div><dt class="caps">What</dt><dd>A head-to-head test of five ways to spend extra compute on an image.</dd></div><div><dt class="caps">Why</dt><dd>Each trades accuracy, speed and cost differently. Nobody had compared them on one budget.</dd></div><div><dt class="caps">How</dt><dd>Same prompts, same compute, five strategies. Then train a small router to choose.</dd></div></dl>
-<section class="stage see" aria-labelledby="see"><div class="stage-head"><h2 id="see">Same accuracy, less compute</h2><span class="caps">Average TFLOPs per prompt at the solve rate shown</span></div>
+<section class="answer" aria-labelledby="ans"><h2 class="caps" id="ans">The short answer</h2><p class="say">It depends on the prompt. Choosing per prompt saved compute with nearly the same results.</p></section>
+<section class="finds" aria-labelledby="finds"><h2 class="caps" id="finds">Key findings</h2><div class="nums"><div><b>9</b><span>preset recipes for how many images to start with and how much to edit each</span></div><div><b>70.5% vs. 71.5%</b><span>of prompts solved: choosing per prompt vs. using the same recipe every time</span></div><div><b>18.4%</b><span>less image-generation compute when choosing per prompt</span></div></div><p class="catch"><span class="caps">The catch</span>Fixing is only as good as the checker that spots the errors and the editor that repairs them.</p></section>
+<section class="compute" aria-labelledby="compute"><div class="compute-top"><div class="compute-say"><span class="caps">Compute</span><h2 id="compute">Generating options can run in parallel. Edits take turns.</h2><p>Parallel attempts finish fast if you have the GPUs. Each edit in a series waits for the previous one.</p></div><a class="grant" href="https://lambda.com/research"><img src="../img/grant-qr.png" width="132" height="132" alt="QR code for the Lambda Research Grant application"><span class="caps">Research Grant</span></a></div><div class="compute-nums"><div><b>2.1×</b><span>estimated throughput vs. the fixed hybrid. The router can shorten edit chains and free up workers sooner.</span></div><div><b>1.75×</b><span>as much compute for an edit as for a fresh Qwen-Image generation. The editor processes the original image at every denoising step.</span></div></div></section>
+<dl class="wwh"><div><dt class="caps">What</dt><dd>A head-to-head test of five ways to spend extra compute on an image.</dd></div><div><dt class="caps">Why</dt><dd>A simple prompt might only need fresh options. A complex scene might benefit from targeted fixes.</dd></div><div><dt class="caps">How</dt><dd>Before generating anything, a small router reads the prompt and budget, then picks one generate-and-edit recipe that fits.</dd></div></dl>
+<section class="stage see" aria-labelledby="see"><div class="stage-head"><h2 id="see">Nearly the same solve rate, less compute</h2><span class="caps">Image-generation compute relative to the fixed hybrid</span></div>
 <div class="pad"><div class="rows inline rank">
-<div class="row"><span>Parallel sampling · 52.3% solved</span><span class="val">18.1K</span><div class="track"><div class="fill" style="width:73.3%"></div></div></div>
-<div class="row base"><span>Fixed hybrid · 72.4% solved</span><span class="val">24.7K</span><div class="track"><div class="fill" style="width:100%"></div></div></div>
-<div class="row hi"><span>Per-prompt router · 72.0% solved</span><span class="val">17.2K</span><div class="track"><div class="fill" style="width:69.6%"></div></div></div>
-</div><p>From the paper's routing ablation.</p></div>
+<div class="row base"><span>Fixed hybrid · 71.5% solved</span><span class="val">100%</span><div class="track"><div class="fill" style="width:100%"></div></div></div>
+<div class="row hi"><span>Per-prompt router · 70.5% solved</span><span class="val">81.6%</span><div class="track"><div class="fill" style="width:81.6%"></div></div></div>
+</div><p>Qwen-Image on 200 ConceptMix prompts, with up to 16 image-generation or editing calls per prompt (Table 8).</p></div>
+</section>
+
+<section class="stage see" aria-labelledby="strategies">
+  <div class="stage-head"><h2 id="strategies">Five strategies the paper compared</h2></div>
+  <div class="pad">
+    <table class="strategy-table" aria-labelledby="strategies">
+      <thead><tr><th scope="col">Strategy</th><th scope="col">How it spends extra compute</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">More denoising steps</th><td>Spend longer generating one image, with no separate edits.</td></tr>
+        <tr><th scope="row">Parallel sampling</th><td>Generate several images from scratch and pick the best.</td></tr>
+        <tr><th scope="row">Step-by-step construction</th><td>Break the prompt into smaller goals and build the scene in order.</td></tr>
+        <tr><th scope="row">Iterative refinement</th><td>Generate one complete image, then check it and fix what’s wrong.</td></tr>
+        <tr><th scope="row">Hybrid</th><td>Generate several starting images, refine each, then pick the best result.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="stage see" aria-labelledby="recipes">
+  <div class="stage-head"><h2 id="recipes">Nine recipes the router can pick from</h2></div>
+  <div class="pad">
+    <p>The recipes are settings for just two of the five strategies: iterative refinement starts with one image; hybrid starts with several. The router picks the starting image count and the edit limit before it sees any images.</p>
+    <table class="strategy-table" aria-labelledby="recipes">
+      <thead><tr><th scope="col">Strategy</th><th scope="col">Starting images</th><th scope="col">Max edits per image</th><th scope="col">Max total calls</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Iterative refinement</th><td>1</td><td>3</td><td>4</td></tr>
+        <tr><th scope="row">Hybrid</th><td>2</td><td>1</td><td>4</td></tr>
+        <tr><th scope="row">Iterative refinement</th><td>1</td><td>7</td><td>8</td></tr>
+        <tr><th scope="row">Hybrid</th><td>2</td><td>3</td><td>8</td></tr>
+        <tr><th scope="row">Hybrid</th><td>4</td><td>1</td><td>8</td></tr>
+        <tr><th scope="row">Iterative refinement</th><td>1</td><td>15</td><td>16</td></tr>
+        <tr><th scope="row">Hybrid</th><td>2</td><td>7</td><td>16</td></tr>
+        <tr><th scope="row">Hybrid</th><td>4</td><td>3</td><td>16</td></tr>
+        <tr><th scope="row">Hybrid</th><td>8</td><td>1</td><td>16</td></tr>
+      </tbody>
+    </table>
+    <p>Total calls count each starting image plus its edits.</p>
+  </div>
 </section>
 
 <nav class="pager" aria-label="More papers"><a href="../rise/">Previous: RISE</a><a href="../">Back to the board</a><a href="../openjarvis/">Next: OpenJarvis</a></nav>
