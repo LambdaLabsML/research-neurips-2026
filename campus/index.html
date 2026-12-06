@@ -177,9 +177,9 @@ dialog.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
 .nums span, .compute-nums span { font-size: 14px; color: var(--fg-2); text-wrap: pretty; }
 .finds { display: flex; flex-direction: column; gap: 20px; padding-block: 0 56px; }
 .finds h2, .compute h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.2; letter-spacing: -0.01em; }
-.finds ol { margin: 0; padding: 0; list-style: none; counter-reset: f; display: flex; flex-direction: column; }
-.finds li { counter-increment: f; display: grid; grid-template-columns: 3em minmax(0, 1fr); padding-block: 14px; border-top: 1px solid var(--rule); max-width: 80ch; text-wrap: pretty; }
-.finds li::before { content: "0" counter(f); font-size: 12px; letter-spacing: 0.05em; color: var(--meta); padding-top: 4px; }
+.finds > ol { margin: 0; padding: 0; list-style: none; counter-reset: f; display: flex; flex-direction: column; }
+.finds > ol > li { counter-increment: f; display: grid; grid-template-columns: 3em minmax(0, 1fr); padding-block: 14px; border-top: 1px solid var(--rule); max-width: 80ch; text-wrap: pretty; }
+.finds > ol > li::before { content: "0" counter(f); font-size: 12px; letter-spacing: 0.05em; color: var(--meta); padding-top: 4px; }
 .compute { display: flex; flex-direction: column; gap: 24px; padding: 24px; margin-bottom: 56px; background: var(--panel); border: 1px solid var(--fg); box-shadow: var(--shift); }
 .compute-say { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .compute-say p { margin: 0; max-width: 72ch; color: var(--fg-2); text-wrap: pretty; }
@@ -209,7 +209,13 @@ dialog.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
 .pager a:nth-child(2) { color: var(--meta); }
 .poster { margin-left: 28px; }
 .when { margin: 0; color: var(--fg); }
-
+.finds .context { margin: 0; max-width: 70ch; color: var(--fg-2); text-wrap: pretty; }
+.build-notes { display: flex; flex-direction: column; gap: 12px; max-width: 72ch; margin: 0; padding-left: 1.4em; color: var(--fg-2); text-wrap: pretty; }
+.build-notes strong { color: var(--fg); }
+.traversal { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px; }
+.traversal figure { min-width: 0; margin: 0; }
+.traversal video { display: block; width: 100%; aspect-ratio: 1; background: var(--panel); }
+.traversal figcaption { margin-top: 8px; }
 
 </style>
 </head>
@@ -230,10 +236,61 @@ dialog.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
     <span class="links"><a href="https://arxiv.org/abs/2611.33145">Read the paper</a><a href="https://neurips.cc/virtual/2026/poster/139093">Poster</a></span>
   </div>
 </div>
-<section class="answer" aria-labelledby="ans"><h2 class="caps" id="ans">The short answer</h2><p class="say">Half the time, at best.</p></section>
-<section class="finds" aria-labelledby="finds"><h2 class="caps" id="finds">Key findings</h2><div class="nums"><div><b>49.60%</b><span>best model, stopping within 5 m</span></div><div><b>25.73%</b><span>best model, within 2.5 m</span></div><div><b>≤11%</b><span>every open-source model, within 2.5 m</span></div></div><p class="catch"><span class="caps">The catch</span>Much of the failure is not knowing where it is. Correcting only its final position adds up to 10 points.</p></section>
-<section class="compute" aria-labelledby="compute"><div class="compute-top"><div class="compute-say"><span class="caps">Compute</span><h2 id="compute">Every step is a model call</h2><p>The best model made 21.7 calls per route, across 1,500 routes.</p></div><a class="grant" href="https://lambda.com/research"><img src="../img/grant-qr.png" width="132" height="132" alt="QR code for the Lambda Research Grant application"><span class="caps">Research Grant</span></a></div><div class="compute-nums"><div><b>21.7</b><span>model calls per route</span></div><div><b>1 H100</b><span>serves each open-source model tested</span></div></div></section>
-<dl class="wwh"><div><dt class="caps">What</dt><dd>A navigation test on a real university campus, rebuilt in 3D.</dd></div><div><dt class="caps">Why</dt><dd>Models are tested indoors or on still images. Outdoors, they have to move.</dd></div><div><dt class="caps">How</dt><dd>Give the model a goal photo, let it walk the 3D campus, and measure where it stops.</dd></div></dl>
+<section class="answer" aria-labelledby="ans"><h2 class="caps" id="ans">The short answer</h2><p class="say">Even the best model stopped within 2.5 m only about one time in four.</p></section>
+<section class="finds" aria-labelledby="finds">
+  <h2 class="caps" id="finds">Routes that ended within 2.5 m of the goal</h2>
+  <div class="nums"><div><b>25.73%</b><span>Gemini 3 Flash</span></div><div><b>11.80%</b><span>GPT‑5 Mini</span></div><div><b>8.21%</b><span>average across six open-source models</span></div></div>
+  <p class="catch"><span class="caps">The catch</span>Gemini came within 2.5 m on 36.13% of routes, but didn’t always stop there.</p>
+</section>
+<section class="compute" aria-labelledby="compute"><div class="compute-top"><div class="compute-say"><span class="caps">Compute</span><h2 id="compute">One model call can choose several moves</h2><p>Gemini 3 Flash averaged 21.7 calls per route across 1,500 routes.</p></div><a class="grant" href="https://lambda.com/research"><img src="../img/grant-qr.png" width="132" height="132" alt="QR code for the Lambda Research Grant application"><span class="caps">Research Grant</span></a></div><div class="compute-nums"><div><b>21.7</b><span>model calls per route</span></div><div><b>1 H100</b><span>serves each open-source model tested</span></div></div></section>
+<dl class="wwh">
+  <div><dt class="caps">What</dt><dd>A navigation test in a 3D reconstruction of Johns Hopkins University’s Homewood campus in Baltimore.</dd></div>
+  <div><dt class="caps">Why</dt><dd>Recognizing a place in a photo isn’t the same as finding your way there.</dd></div>
+  <div><dt class="caps">How</dt><dd>Give the model a goal photo and let it navigate by sight, without a map or GPS.</dd></div>
+</dl>
+<section class="finds" aria-labelledby="navigation">
+  <h2 id="navigation">How the model navigates</h2>
+  <p class="context">The simulator knows the campus layout and positions. The model gets camera views, not the 3D reconstruction.</p>
+  <ol>
+    <li><span><strong>Look.</strong> The model sees the same goal photo, current views to the front, left, and right, and a short history of views and actions.</span></li>
+    <li><span><strong>Move.</strong> It chooses one or more actions: step forward or backward by 1 m, turn 15° or 45°, or stop. The simulator executes the moves and renders new views for the next decision.</span></li>
+    <li><span><strong>Stop.</strong> The model decides when it’s arrived. The simulator measures the final distance to the goal; passing within 2.5 m doesn’t count if the model stops farther away.</span></li>
+  </ol>
+  <p class="context">In a separate test on harder routes, the researchers added written directions, a top-down image with the goal marked, or a top-down image with the route drawn on it. None of those was provided in the main test.</p>
+</section>
+<section class="finds" aria-labelledby="campus-build">
+  <h2 id="campus-build">How the campus was rebuilt</h2>
+  <ul class="build-notes">
+    <li><strong>Capture:</strong> 50,000+ calibrated video frames from 20 halls and intersections, per the <a href="https://dyfcalid.github.io/Lost-on-Campus/">project page</a>. Each 360° Insta360 X4 frame was split into four overlapping 120° views.</li>
+    <li><strong>Scale:</strong> Centimeter-accurate RTK GPS kept distances true to life.</li>
+    <li><strong>Reconstruction:</strong> Modified 3D Gaussian Splatting (Octree-GS) rendered realistic views, with geometry for collision detection and a separate sky model.</li>
+    <li><strong>15 benchmark scenes:</strong> 11 around buildings and 4 at intersections. On average, 12,700 m² rebuilt and 6,500 m² walkable per scene.</li>
+  </ul>
+</section>
+<section class="finds" aria-labelledby="scene-traversal">
+  <h2 id="scene-traversal">Scene traversal</h2>
+  <p class="context">The <a href="https://dyfcalid.github.io/Lost-on-Campus/">project’s walkthroughs</a> show the 3D reconstruction along the original filming routes.</p>
+  <div class="traversal">
+    <figure>
+      <video autoplay controls muted loop playsinline preload="none" aria-labelledby="traversal-1" poster="https://dyfcalid.github.io/Lost-on-Campus/assets/recon-01.jpg">
+        <source src="https://dyfcalid.github.io/Lost-on-Campus/assets/recon-01.mp4" type="video/mp4">
+      </video>
+      <figcaption class="caps" id="traversal-1">Scene 1 · 9.4 s</figcaption>
+    </figure>
+    <figure>
+      <video autoplay controls muted loop playsinline preload="none" aria-labelledby="traversal-2" poster="https://dyfcalid.github.io/Lost-on-Campus/assets/recon-02.jpg">
+        <source src="https://dyfcalid.github.io/Lost-on-Campus/assets/recon-02.mp4" type="video/mp4">
+      </video>
+      <figcaption class="caps" id="traversal-2">Scene 2 · 20.9 s</figcaption>
+    </figure>
+    <figure>
+      <video autoplay controls muted loop playsinline preload="none" aria-labelledby="traversal-3" poster="https://dyfcalid.github.io/Lost-on-Campus/assets/recon-03.jpg">
+        <source src="https://dyfcalid.github.io/Lost-on-Campus/assets/recon-03.mp4" type="video/mp4">
+      </video>
+      <figcaption class="caps" id="traversal-3">Scene 3 · 19.8 s</figcaption>
+    </figure>
+  </div>
+</section>
 
 <nav class="pager" aria-label="More papers"><a href="../omni/">Previous: OmniDiMM</a><a href="../">Back to the board</a><a href="../causal/">Next: CausalSpatial</a></nav>
 </div>
