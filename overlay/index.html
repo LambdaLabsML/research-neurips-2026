@@ -177,9 +177,9 @@ dialog.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
 .nums span, .compute-nums span { font-size: 14px; color: var(--fg-2); text-wrap: pretty; }
 .finds { display: flex; flex-direction: column; gap: 20px; padding-block: 0 56px; }
 .finds h2, .compute h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.2; letter-spacing: -0.01em; }
-.finds ol { margin: 0; padding: 0; list-style: none; counter-reset: f; display: flex; flex-direction: column; }
-.finds li { counter-increment: f; display: grid; grid-template-columns: 3em minmax(0, 1fr); padding-block: 14px; border-top: 1px solid var(--rule); max-width: 80ch; text-wrap: pretty; }
-.finds li::before { content: "0" counter(f); font-size: 12px; letter-spacing: 0.05em; color: var(--meta); padding-top: 4px; }
+.finds > ol { margin: 0; padding: 0; list-style: none; counter-reset: f; display: flex; flex-direction: column; }
+.finds > ol > li { counter-increment: f; display: grid; grid-template-columns: 3em minmax(0, 1fr); padding-block: 14px; border-top: 1px solid var(--rule); max-width: 80ch; text-wrap: pretty; }
+.finds > ol > li::before { content: "0" counter(f); font-size: 12px; letter-spacing: 0.05em; color: var(--meta); padding-top: 4px; }
 .compute { display: flex; flex-direction: column; gap: 24px; padding: 24px; margin-bottom: 56px; background: var(--panel); border: 1px solid var(--fg); box-shadow: var(--shift); }
 .compute-say { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .compute-say p { margin: 0; max-width: 72ch; color: var(--fg-2); text-wrap: pretty; }
@@ -209,7 +209,11 @@ dialog.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
 .pager a:nth-child(2) { color: var(--meta); }
 .poster { margin-left: 28px; }
 .when { margin: 0; color: var(--fg); }
-
+.finds .context { margin: 0; max-width: 72ch; color: var(--fg-2); text-wrap: pretty; }
+.comparison { margin: 0; border: 1px solid var(--rule); background: var(--panel); }
+.comparison a { display: block; }
+.comparison img { display: block; width: 100%; height: auto; }
+.comparison figcaption { padding: 14px 16px; }
 
 </style>
 </head>
@@ -227,13 +231,48 @@ dialog.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
   <p class="caps when">Poster · Thu 10 Dec · 5:00–8:00 PM · Hall 1-4 · board S2901</p>
   <div class="meta">
     <span class="caps">UC San Diego · Lambda</span>
-    <span class="links"><a href="https://arxiv.org/abs/2610.09071">Read the paper</a><a href="https://neurips.cc/virtual/2026/poster/139248">Poster</a></span>
+    <span class="links"><a href="https://arxiv.org/abs/2610.09071">Read the paper</a><a href="https://mlpc-ucsd.github.io/OverLayPP/">Project</a><a href="https://neurips.cc/virtual/2026/poster/139248">Poster</a></span>
   </div>
 </div>
-<section class="answer" aria-labelledby="ans"><h2 class="caps" id="ans">The short answer</h2><p class="say">A big part of it is the data.</p></section>
-<section class="finds" aria-labelledby="finds"><h2 class="caps" id="finds">Key findings</h2><div class="nums"><div><b>500K</b><span>images, 6.6 labelled objects each</span></div><div><b>22.97% → 30.99%</b><span>accuracy on overlapping objects</span></div><div><b>+34.91%</b><span>relative gain, same model and training</span></div></div><p class="catch"><span class="caps">The catch</span>The labels were written by AI models, so their mistakes carry over.</p></section>
-<section class="compute" aria-labelledby="compute"><div class="compute-top"><div class="compute-say"><span class="caps">Compute</span><h2 id="compute">Same GPUs, same steps, better model</h2><p>Only the dataset changed, so the gain cost no extra compute.</p></div><a class="grant" href="https://lambda.com/research"><img src="../img/grant-qr.png" width="132" height="132" alt="QR code for the Lambda Research Grant application"><span class="caps">Research Grant</span></a></div><div class="compute-nums"><div><b>8× A6000</b><span>for both training runs</span></div><div><b>10K steps</b><span>for both training runs</span></div></div></section>
-<dl class="wwh"><div><dt class="caps">What</dt><dd>A training set of crowded scenes, with every object boxed and captioned.</dd></div><div><dt class="caps">Why</dt><dd>Generators place objects where told, until the boxes overlap. Training sets rarely show that.</dd></div><div><dt class="caps">How</dt><dd>Train the same model twice, on the old data and on the new. Compare.</dd></div></dl>
+<section class="answer" aria-labelledby="ans"><h2 class="caps" id="ans">The short answer</h2><p class="say">The same model handled overlap better after training on more crowded scenes.</p></section>
+<section class="finds" aria-labelledby="finds">
+  <h2 class="caps" id="finds">Key findings</h2>
+  <div class="nums">
+    <div><b>500K</b><span>training images with boxes and captions</span></div>
+    <div><b>6.6 vs. 3.9</b><span>labeled objects per image: OverLay++ vs. LayoutSAM</span></div>
+    <div><b>22.97% → 30.99%</b><span>EliGen-SD3’s box alignment score in overlapping regions on the hardest test split</span></div>
+  </div>
+  <p class="catch"><span class="caps">The catch</span>AI produced the boxes and captions, so some labeling errors can survive the checks.</p>
+</section>
+<section class="compute" aria-labelledby="compute"><div class="compute-top"><div class="compute-say"><span class="caps">Compute</span><h2 id="compute">Same model, same compute budget, different training datasets</h2><p>One run used EliGen data; the other used OverLay++. Both ran for 10,000 steps on 8 A6000 GPUs.</p></div><a class="grant" href="https://lambda.com/research"><img src="../img/grant-qr.png" width="132" height="132" alt="QR code for the Lambda Research Grant application"><span class="caps">Research Grant</span></a></div><div class="compute-nums"><div><b>8× A6000</b><span>per EliGen-SD3 run</span></div><div><b>10K steps</b><span>per EliGen-SD3 run</span></div></div></section>
+<dl class="wwh">
+  <div><dt class="caps">What</dt><dd>A layout tells the generator what to draw and where: a scene caption, plus a box and description for each requested object.</dd></div>
+  <div><dt class="caps">Why</dt><dd>When boxes overlap, models can drop an object or give it the wrong color or texture.</dd></div>
+  <div><dt class="caps">How</dt><dd>Train on more crowded scenes with more detailed object descriptions, then test on the same layouts.</dd></div>
+</dl>
+<section class="finds" aria-labelledby="dataset-build">
+  <h2 id="dataset-build">How the dataset was built</h2>
+  <ol>
+    <li><span><strong>Filter the images.</strong> The team screened LAION-Aesthetics images for quality and resolution, then center-cropped the survivors to 1,024 × 1,024 pixels.</span></li>
+    <li><span><strong>Box and check the objects.</strong> Qwen3-VL-32B proposed boxes, including overlapping ones. The team cropped each box and asked Qwen to verify that the named object was there. Images with fewer than five verified detections were dropped.</span></li>
+    <li><span><strong>Describe the scene and each object.</strong> The <a href="https://huggingface.co/datasets/mlpcucsd/OverLayPP">released dataset</a> has short and long captions at both levels. The short object captions average about 16 words, versus about 2 in prior datasets.</span></li>
+  </ol>
+</section>
+<section class="finds" aria-labelledby="dataset-test">
+  <h2 id="dataset-test">What changed when they swapped the data?</h2>
+  <p class="context">Both EliGen runs started from the same pretrained Stable Diffusion 3 backbone: one used the original EliGen dataset, the other used OverLay++. On <a href="https://mlpc-ucsd.github.io/OverLayBench/">OverLayBench</a>, a vision model found the objects in each generated image. The overlap score (O-mIoU) measures how closely their boxes match the requested boxes where they overlap. It’s a box-alignment score, not a percent of objects drawn correctly.</p>
+  <p class="context">On the hardest split, that score rose from <strong>22.97% to 30.99%</strong> (about 35% higher). A separate SiamLayout fine-tune also improved, from 18.05% to 20.42% against its published baseline. The dataset swap tests denser layouts and different captions together; it doesn’t isolate how much each change contributed.</p>
+</section>
+<section class="finds" aria-labelledby="qualitative-examples">
+  <h2 id="qualitative-examples">What the outputs look like</h2>
+  <p class="context">Start with the colored boxes: that’s the requested layout. Compare the EliGen-SD3 output with “Ours,” the same model trained on OverLay++. Look for missing objects, attributes such as color, and how the model handles crowded scenes.</p>
+  <figure class="comparison">
+    <a href="https://mlpc-ucsd.github.io/OverLayPP/web-assets/comparison.png" aria-label="Open the full-size OverLay++ comparison">
+      <img src="https://mlpc-ucsd.github.io/OverLayPP/web-assets/comparison.png" width="3858" height="2667" loading="lazy" decoding="async" alt="Six examples comparing requested object layouts with outputs from EliGen-SD3 trained on the original dataset and on OverLay++.">
+    </a>
+    <figcaption class="caps">Comparison from the project page · select to view full size</figcaption>
+  </figure>
+</section>
 
 <nav class="pager" aria-label="More papers"><a href="../causal/">Previous: CausalSpatial</a><a href="../">Back to the board</a><a href="../spin/">Next: SpinGTP</a></nav>
 </div>
