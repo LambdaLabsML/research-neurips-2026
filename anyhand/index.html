@@ -210,6 +210,16 @@ dialog.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
 .poster { margin-left: 28px; }
 .when { margin: 0; color: var(--fg); }
 
+.dataset-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dataset-stats b { font-size: clamp(24px, 3.6vw, 42px); }
+.sample-set { display: grid; gap: 10px; margin: 0; }
+.sample-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.sample-grid img { display: block; width: 100%; height: auto; }
+@media (max-width: 640px) {
+  .dataset-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dataset-stats div { padding: 14px; }
+  .sample-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 
 </style>
 </head>
@@ -231,9 +241,52 @@ dialog.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
   </div>
 </div>
 <section class="answer" aria-labelledby="ans"><h2 class="caps" id="ans">The short answer</h2><p class="say">About 8% less error, with nothing else changed.</p></section>
-<section class="finds" aria-labelledby="finds"><h2 class="caps" id="finds">Key findings</h2><div class="nums"><div><b>6.6M</b><span>synthetic hand images, with depth</span></div><div><b>6.00 → 5.545 mm</b><span>error on a standard benchmark</span></div><div><b>4.94 → 4.66 mm</b><span>error on data it had never seen</span></div></div><p class="catch"><span class="caps">The catch</span>Synthetic data alone does worse. It adds to real data and does not replace it.</p></section>
-<section class="compute" aria-labelledby="compute"><div class="compute-top"><div class="compute-say"><span class="caps">Compute</span><h2 id="compute">8 GPUs, 5 to 7 days, every run</h2><p>Each comparison in the paper is a full training run on one 8-GPU node.</p></div><a class="grant" href="https://lambda.com/research"><img src="../img/grant-qr.png" width="132" height="132" alt="QR code for the Lambda Research Grant application"><span class="caps">Research Grant</span></a></div><div class="compute-nums"><div><b>8× H100</b><span>per training run</span></div><div><b>5–7 days</b><span>per training run</span></div></div></section>
+<section class="finds" aria-labelledby="finds"><h2 class="caps" id="finds">Key findings</h2><div class="nums"><div><b>6.6M</b><span>synthetic hand images, with depth</span></div><div><b>6.00 → 5.545 mm</b><span>average 3D joint error on FreiHAND</span></div><div><b>4.94 → 4.66 mm</b><span>average 3D joint error on data it had never seen (HO‑Cap)</span></div></div><p class="catch"><span class="caps">The catch</span>Synthetic data alone does worse. It adds to real data and does not replace it.</p></section>
+<section class="compute" aria-labelledby="compute"><div class="compute-top"><div class="compute-say"><span class="caps">Compute</span><h2 id="compute">Training took about a week</h2><p>Each training run used eight NVIDIA H100 GPUs for 5–7 days.</p></div><a class="grant" href="https://lambda.com/research"><img src="../img/grant-qr.png" width="132" height="132" alt="QR code for the Lambda Research Grant application"><span class="caps">Research Grant</span></a></div><div class="compute-nums"><div><b>8× H100</b><span>per training run</span></div><div><b>5–7 days</b><span>per training run</span></div></div></section>
 <dl class="wwh"><div><dt class="caps">What</dt><dd>6.6 million rendered images of hands, alone and holding objects, with exact 3D labels.</dd></div><div><dt class="caps">Why</dt><dd>Real hand data with precise 3D labels is slow and costly to capture.</dd></div><div><dt class="caps">How</dt><dd>Mix the synthetic images into the training of two existing models. Change nothing else.</dd></div></dl>
+
+<section class="stage see" aria-labelledby="dataset">
+  <div class="stage-head"><h2 id="dataset">What’s in the dataset?</h2><span class="caps">Project page figures</span></div>
+  <div class="pad">
+    <div class="nums dataset-stats">
+      <div><b>2.1M + 4.2M</b><span>single-hand and hand–object interaction images, respectively</span></div>
+      <div><b>47,438</b><span>hand shapes</span></div>
+      <div><b>10,240</b><span>hand textures</span></div>
+      <div><b>&gt;500K</b><span>objects for simulated grasps</span></div>
+      <div><b>10M+</b><span>source grasp sequences from GraspXL</span></div>
+      <div><b>1,270</b><span>backgrounds</span></div>
+    </div>
+    <p>Each render comes with a depth map, a hand mask, and 3D pose and shape labels. The split counts here are from the <a href="https://chen-si-cs.github.io/projects/AnyHand/">project page’s Dataset section</a>; the paper reports 6.6M images for the training study above.</p>
+  </div>
+</section>
+
+<section class="stage see" aria-labelledby="samples">
+  <div class="stage-head"><h2 id="samples">AnyHand-Interact examples</h2><span class="caps">Synthetic hands and objects</span></div>
+  <div class="pad">
+    <p>Objects can hide fingers from view. These samples show the range of grasps, camera angles, and backgrounds the dataset covers.</p>
+    <figure class="sample-set">
+      <figcaption class="caps">Environment map backgrounds</figcaption>
+      <div class="sample-grid">
+        <img src="../img/anyhand-environment-1.jpg" width="448" height="448" loading="lazy" decoding="async" alt="Hand holding a colorful figurine upright in a grassy field.">
+        <img src="../img/anyhand-environment-2.jpg" width="448" height="448" loading="lazy" decoding="async" alt="Palm supporting a white architectural model from below.">
+        <img src="../img/anyhand-environment-3.jpg" width="448" height="448" loading="lazy" decoding="async" alt="Hand reaching down to grasp a small black object with an orange top.">
+        <img src="../img/anyhand-environment-4.jpg" width="448" height="448" loading="lazy" decoding="async" alt="Fingers curled over a blocky yellow toy in a park.">
+        <img src="../img/anyhand-environment-5.jpg" width="448" height="448" loading="lazy" decoding="async" alt="A round brick-patterned object partly hides the hand supporting it.">
+      </div>
+    </figure>
+    <figure class="sample-set">
+      <figcaption class="caps">Indoor scene backgrounds</figcaption>
+      <div class="sample-grid">
+        <img src="../img/anyhand-indoor-1.jpg" width="448" height="448" loading="lazy" decoding="async" alt="Hand gripping a red toy in a hallway.">
+        <img src="../img/anyhand-indoor-2.jpg" width="448" height="448" loading="lazy" decoding="async" alt="Outstretched hand supporting a dark toy in front of theater seats.">
+        <img src="../img/anyhand-indoor-3.jpg" width="448" height="448" loading="lazy" decoding="async" alt="Fingers partly cover a small yellow object in a lobby.">
+        <img src="../img/anyhand-indoor-4.jpg" width="448" height="448" loading="lazy" decoding="async" alt="Hand gripping the edge of a framed board beside a train.">
+        <img src="../img/anyhand-indoor-5.jpg" width="448" height="448" loading="lazy" decoding="async" alt="Hand pinching a model house in front of a fireplace.">
+      </div>
+    </figure>
+    <p>Panels from the <a href="https://chen-si-cs.github.io/projects/AnyHand/">AnyHand project page</a>.</p>
+  </div>
+</section>
 
 <nav class="pager" aria-label="More papers"><a href="../openjarvis/">Previous: OpenJarvis</a><a href="../">Back to the board</a><a href="../omni/">Next: OmniDiMM</a></nav>
 </div>
