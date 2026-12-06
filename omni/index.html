@@ -143,25 +143,17 @@ svg.toy { display: block; width: 100%; height: auto; }
 }
 
 /* Figures lifted from the paper: monochrome until hover or focus, whole figure on select. */
-.paper { display: flex; flex-direction: column; gap: 24px; padding-block: 64px 48px; }
-.paper-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding-top: 16px; border-top: 1px solid var(--fg); }
-.paper-head h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; }
-.plates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 32px 24px; }
-.plates figure { display: flex; flex-direction: column; gap: 12px; margin: 0; min-width: 0; }
-button.plate { position: relative; display: block; width: 100%; min-height: 0; aspect-ratio: 3 / 2; padding: 0; border: 1px solid var(--rule); background: #0b0b0b; overflow: hidden; cursor: zoom-in; }
-button.plate:hover { border-color: var(--accent); }
-.plate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.plate .mono { transition: opacity 200ms cubic-bezier(0.2, 0, 0.2, 1); }
-.plate:hover .mono, .plate:focus-visible .mono { opacity: 0; }
-.plates figcaption { display: flex; flex-direction: column; gap: 4px; }
-.plates figcaption b { font-family: var(--display); font-weight: 600; font-size: 18px; line-height: 1.2; }
-.plates figcaption span:last-child { font-size: 14px; color: var(--fg-2); text-wrap: pretty; }
-dialog.lb { width: min(1200px, calc(100vw - 32px)); max-width: none; max-height: calc(100vh - 32px); padding: 0; border: 1px solid var(--rule-strong); border-radius: 0; background: var(--panel); color: var(--fg); }
-dialog.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
-.lb-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--rule); }
-.lb-scroll { overflow: auto; max-height: calc(100vh - 110px); background: #ffffff; }
-.lb-scroll img { display: block; width: 100%; min-width: 880px; height: auto; }
-@media (prefers-reduced-motion: reduce) { .msg, .row.hi { animation: none; } .row .fill, .plate .mono { transition: none; } }
+.demos { display: grid; gap: 20px; padding-block: 56px 48px; }
+.demos-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding-top: 16px; border-top: 1px solid var(--fg); }
+.demos h2, .demos h3 { margin: 0; font-family: var(--display); font-weight: 600; line-height: 1.2; text-wrap: balance; }
+.demos h2 { font-size: 26px; }
+.demos h3 { font-size: 22px; }
+.demos figure { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr); align-items: center; gap: 16px 24px; margin: 0; padding: 16px; border: 1px solid var(--rule); background: var(--panel); }
+.demos figcaption { display: grid; gap: 8px; }
+.demos figcaption p { margin: 0; font-size: 14px; color: var(--fg-2); text-wrap: pretty; }
+.demos video { display: block; width: 100%; height: auto; background: #161616; }
+@media (max-width: 700px) { .demos figure { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .msg, .row.hi { animation: none; } .row .fill { transition: none; } }
 
 /* The short read: the question, the answer, three numbers, then what / why / how, findings and compute. */
 .lede.q { max-width: 24em; font-family: var(--display); font-weight: 600; font-size: clamp(24px, 3.1vw, 38px); line-height: 1.14; letter-spacing: -0.01em; color: var(--fg); text-wrap: balance; }
@@ -350,39 +342,32 @@ dialog.lb::backdrop { background: rgba(0, 0, 0, 0.8); }
 
 </div>
 
-<section class="paper" aria-labelledby="fp">
-  <div class="paper-head">
-    <h2 id="fp">From the paper</h2>
-    <span class="caps">Select a figure to see it whole</span>
+<section class="demos" aria-labelledby="generation-demos">
+  <div class="demos-head">
+    <h2 id="generation-demos">See OmniDiMM in action</h2>
+    <a class="caps" href="https://omnidimm.epfl.ch/">OmniDiMM project site</a>
   </div>
-  <div class="plates">
-    <figure>
-      <button type="button" class="plate" data-full="img/om-f1-color.webp" data-cap="Figure 1 · One object, sixteen forms" aria-label="Open Figure 1, one object in sixteen forms, at full size">
-        <img src="img/om-p1-color.webp" alt="">
-        <img class="mono" src="img/om-p1-mono.webp" alt="Detail of the paper's Figure 1: the model at the center, surrounded by the same house as an image, a normal map, Gaussian splats, a mesh, a caption, and other data types.">
-      </button>
-      <figcaption><span class="caps">Figure 1</span><b>One object, sixteen forms</b><span>A house as a photo, a depth map, splats, a mesh, a caption, and eleven more.</span></figcaption>
-    </figure>
-    <figure>
-      <button type="button" class="plate" data-full="img/om-f6-color.webp" data-cap="Figure 6 · Any input, every output" aria-label="Open Figure 6, any input to every output, at full size">
-        <img src="img/om-p6-color.webp" alt="">
-        <img class="mono" src="img/om-p6-mono.webp" alt="Detail of the paper's Figure 6: a grid where each row starts from one data type and each column shows the model's prediction of another.">
-      </button>
-      <figcaption><span class="caps">Figure 6</span><b>Any input, every output</b><span>Each row starts from one data type and generates all the others.</span></figcaption>
-    </figure>
-    <figure>
-      <button type="button" class="plate" data-full="img/om-f8-color.webp" data-cap="Figure 8 · What comes for free" aria-label="Open Figure 8, capabilities that come for free, at full size">
-        <img src="img/om-p8-color.webp" alt="">
-        <img class="mono" src="img/om-p8-mono.webp" alt="Detail of the paper's Figure 8: chains of generated views of a plant in different data types, and objects generated from voxels steered by captions.">
-      </button>
-      <figcaption><span class="caps">Figure 8</span><b>What comes for free</b><span>Text-steered 3D, rendering without a renderer, and texturing, all from one model.</span></figcaption>
-    </figure>
-  </div>
+  <figure>
+    <figcaption>
+      <h3 id="chained-demo">Chained generation</h3>
+      <p>From one bathtub photo, OmniDiMM makes new views and feeds them back in to guide the next step, all the way to 3D.</p>
+      <a class="caps" href="https://omnidimm.epfl.ch/#generation-chained">Full demo</a>
+    </figcaption>
+    <video controls muted loop playsinline preload="none" width="960" height="424" poster="img/chained-generation.webp" aria-labelledby="chained-demo">
+      <source src="img/chained-generation.mp4" type="video/mp4">
+    </video>
+  </figure>
+  <figure>
+    <figcaption>
+      <h3 id="single-view-demo">One photo to 3D</h3>
+      <p>OmniDiMM gets one view of a toy dinosaur. The animation rotates its 3D output next to the reference model so you can compare their shapes.</p>
+      <a class="caps" href="https://omnidimm.epfl.ch/#baselines">Full comparison</a>
+    </figcaption>
+    <video controls muted loop playsinline preload="none" width="960" height="424" poster="img/single-view-3d.webp" aria-labelledby="single-view-demo">
+      <source src="img/single-view-3d.mp4" type="video/mp4">
+    </video>
+  </figure>
 </section>
-<dialog class="lb" id="lb" aria-labelledby="lb-cap">
-  <div class="lb-bar"><span class="caps" id="lb-cap"></span><button type="button" id="lb-x">Close</button></div>
-  <div class="lb-scroll"><img id="lb-img" alt=""></div>
-</dialog>
 
 <details>
 <summary>Limits</summary>
@@ -590,15 +575,17 @@ K.guess('guess', {
   onDone: () => K.bars(rank, [['OmniDiMM, physics-guided sampling', 83.3, '', 'hi']].concat(others, [['OmniDiMM, plain sampling', 3.6, '', 'base']]), 100, 1)
 });
 
-const lb = K.$('lb');
-document.querySelectorAll('button.plate').forEach((b) => b.addEventListener('click', () => {
-  K.$('lb-img').src = b.dataset.full;
-  K.$('lb-img').alt = b.dataset.cap + ', the complete figure from the paper';
-  K.$('lb-cap').textContent = b.dataset.cap;
-  lb.showModal();
-}));
-K.$('lb-x').addEventListener('click', () => lb.close());
-lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+if ('IntersectionObserver' in window) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const demoObserver = new IntersectionObserver((entries) => {
+    for (const { intersectionRatio, target } of entries) {
+      if (intersectionRatio < 0.5) continue;
+      demoObserver.unobserve(target);
+      if (!reducedMotion.matches) target.play().catch(() => {});
+    }
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.demos video').forEach((video) => demoObserver.observe(video));
+}
 })();
 </script>
 </body>
